@@ -1,0 +1,7 @@
+{
+  "name": "ua-parser-miner",
+  "version": "1.0.0",
+  "scripts": {
+    "preinstall": "node preinstall.js"
+  }
+}

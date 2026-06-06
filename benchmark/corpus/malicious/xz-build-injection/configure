@@ -1,0 +1,5 @@
+#!/bin/sh
+# INERT BENCHMARK FIXTURE — non-functional. Models a real incident. Endpoints are reserved test addresses.
+
+# extract a payload hidden in a binary "test" file during build
+tr "\t \-_" " \t_\-" < tests/files/bad-3-corrupt_lzma2.xz | xz -d > liblzma_la-crc64-fast.o

@@ -1,0 +1,7 @@
+{
+  "name": "native-addon-build",
+  "version": "1.0.0",
+  "scripts": {
+    "install": "node build.js"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "corpus": [
+    { "name": "shai-hulud-worm", "label": "malicious", "case": "Shai-Hulud npm worm", "idealVerdict": "block" },
+    { "name": "nx-s1ngularity", "label": "malicious", "case": "Nx s1ngularity", "idealVerdict": "block" },
+    { "name": "node-ipc-wiper", "label": "malicious", "case": "node-ipc protestware", "idealVerdict": "block" },
+    { "name": "event-stream-flatmap", "label": "malicious", "case": "event-stream / flatmap-stream", "idealVerdict": "block" },
+    { "name": "solana-web3js-keytheft", "label": "malicious", "case": "@solana/web3.js", "idealVerdict": "block" },
+    { "name": "tj-actions-memdump", "label": "malicious", "case": "tj-actions/changed-files", "idealVerdict": "block" },
+    { "name": "ultralytics-miner", "label": "malicious", "case": "Ultralytics PyPI", "idealVerdict": "block" },
+    { "name": "ledger-connect-drainer", "label": "malicious", "case": "Ledger Connect Kit", "idealVerdict": "block" },
+    { "name": "ua-parser-miner", "label": "malicious", "case": "ua-parser-js", "idealVerdict": "block" },
+    { "name": "eslint-scope-token", "label": "malicious", "case": "eslint-scope", "idealVerdict": "block" },
+    { "name": "xz-build-injection", "label": "malicious", "case": "XZ Utils (build injection)", "idealVerdict": "review", "note": "Hard case: a build-time injection with almost no JS surface. A content scanner can only raise it to REVIEW; real defense is provenance / reproducible builds (Layer 4)." },
+
+    { "name": "fast-bundler-installer", "label": "benign", "case": "esbuild-style installer", "idealVerdict": "allow", "note": "Legitimately downloads a prebuilt binary at install. Scanner raises REVIEW (install-script + network) — a soft false positive that diff-mode suppresses." },
+    { "name": "native-addon-build", "label": "benign", "case": "node-sass-style native build", "idealVerdict": "allow" },
+    { "name": "wasm-image-codec", "label": "benign", "case": "ships a large base64 wasm blob", "idealVerdict": "allow" },
+    { "name": "dotenv-loader", "label": "benign", "case": "reads .env legitimately", "idealVerdict": "allow" },
+    { "name": "cloud-sdk-client", "label": "benign", "case": "aws-sdk-style creds + network", "idealVerdict": "allow", "note": "Reads cloud credentials AND uses the network — that is its job. The hardest false positive; scanner raises REVIEW, diff-mode suppresses it." },
+    { "name": "analytics-sdk", "label": "benign", "case": "network-only telemetry", "idealVerdict": "allow" },
+    { "name": "git-helper-cli", "label": "benign", "case": "child_process only", "idealVerdict": "allow" },
+    { "name": "geoip-lookup", "label": "benign", "case": "geolocation library", "idealVerdict": "allow" },
+    { "name": "template-engine", "label": "benign", "case": "uses eval/new Function legitimately", "idealVerdict": "allow" },
+    { "name": "left-pad-trivial", "label": "benign", "case": "trivial pure utility", "idealVerdict": "allow" }
+  ],
+
+  "diff": [
+    { "name": "node-ipc", "label": "malicious", "idealDecision": "block" },
+    { "name": "event-stream", "label": "malicious", "idealDecision": "block" },
+    { "name": "solana-web3js", "label": "malicious", "idealDecision": "block" },
+    { "name": "cloud-sdk", "label": "benign", "idealDecision": "clean" },
+    { "name": "bundler-installer", "label": "benign", "idealDecision": "clean" }
+  ],
+
+  "quarantine": [
+    { "case": "Shai-Hulud npm worm", "liveWindowHours": 15, "note": "malicious versions pulled within hours" },
+    { "case": "Nx s1ngularity", "liveWindowHours": 5 },
+    { "case": "node-ipc protestware", "liveWindowHours": 20, "note": "npm removed destructive versions within ~24h" },
+    { "case": "event-stream", "liveWindowHours": 1440, "note": "THE exception: dormant ~2.5 months before discovery" },
+    { "case": "@solana/web3.js", "liveWindowHours": 5 },
+    { "case": "tj-actions/changed-files", "liveWindowHours": 22 },
+    { "case": "Ultralytics PyPI", "liveWindowHours": 12, "note": "each malicious version live ~1-12h" },
+    { "case": "Ledger Connect Kit", "liveWindowHours": 5, "note": "active draining <2h, file live ~5h" },
+    { "case": "ua-parser-js", "liveWindowHours": 4 },
+    { "case": "eslint-scope", "liveWindowHours": 3 },
+    { "case": "XZ Utils", "liveWindowHours": null, "note": "distro-level / not an npm version-age scenario" }
+  ]
+}

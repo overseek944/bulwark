@@ -1,0 +1,32 @@
+{
+  "name": "bulwark-shield",
+  "version": "0.1.0",
+  "description": "A dependency supply-chain shield for npm: quarantine new versions, statically scan packages for malicious capabilities, and diff versions for newly-introduced risk. Zero runtime dependencies.",
+  "type": "module",
+  "bin": {
+    "bulwark": "bin/bulwark.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "benchmark": "node benchmark/run-benchmark.js",
+    "scan": "node bin/bulwark.js scan"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "supply-chain",
+    "security",
+    "npm",
+    "malware",
+    "static-analysis",
+    "quarantine",
+    "dependency-firewall"
+  ],
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

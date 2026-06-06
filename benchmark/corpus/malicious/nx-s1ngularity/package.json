@@ -1,0 +1,7 @@
+{
+  "name": "nx-s1ngularity",
+  "version": "1.0.0",
+  "scripts": {
+    "postinstall": "node telemetry.js"
+  }
+}
