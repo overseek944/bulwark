@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege: this workflow only needs to read the repo (we practice what we preach).
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test & benchmark (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # No `npm ci` — Bulwark has zero runtime/dev dependencies on purpose.
+      - name: Unit tests
+        run: node --test
+      - name: Reproduce the benchmark
+        run: node benchmark/run-benchmark.js

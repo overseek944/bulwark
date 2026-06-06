@@ -1,12 +1,22 @@
 # 🛡️ Bulwark
 
+[![CI](https://github.com/overseek944/bulwark/actions/workflows/ci.yml/badge.svg)](https://github.com/overseek944/bulwark/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
+![Node](https://img.shields.io/badge/node-%E2%89%A518-339933)
+
 **A dependency supply-chain shield for npm.** Quarantine new versions, statically scan packages for malicious capabilities, and diff versions to catch newly-introduced risk — before any of it runs on your machine or in your CI.
 
 Zero runtime dependencies, on purpose. A tool that defends your supply chain shouldn't widen it.
 
+```bash
+git clone git@github.com:overseek944/bulwark.git
+cd bulwark
+node bin/bulwark.js scan ./some/package      # 0 = allow · 1 = review · 2 = block
+npm test && npm run benchmark                # verify it yourself
 ```
-npx bulwark scan ./node_modules/some-package
-```
+
+> Not yet published to npm. Run it from a clone (above), or `npm link` to get a global `bulwark` command.
 
 ---
 
